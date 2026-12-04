@@ -1,35 +1,91 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1120" viewBox="0 0 1800 1120">
 <defs><style>
-.bg{fill:#f5f7fb}.panel{fill:#fff;stroke:#26364a;stroke-width:2}.title{font:700 28px Arial;fill:#152238}.h{font:700 21px Arial;fill:#152238}.t{font:17px Arial;fill:#25364b}.small{font:14px Arial;fill:#43546a}.red{stroke:#d92d20;stroke-width:5;fill:none}.black{stroke:#202a35;stroke-width:5;fill:none}.yellow{stroke:#e5ad18;stroke-width:5;fill:none}.green{stroke:#159447;stroke-width:5;fill:none}.blue{stroke:#2674d9;stroke-width:4;fill:none}
+.bg{fill:#f6f8fc}.panel{fill:#fff;stroke:#26364a;stroke-width:2.5;rx:14}.head{font:700 26px Arial;fill:#152238}.t{font:19px Arial;fill:#25364b}.sm{font:16px Arial;fill:#465a70}.tiny{font:14px Arial;fill:#465a70}
+.red{stroke:#d92d20;stroke-width:6;fill:none}.black{stroke:#202a35;stroke-width:6;fill:none}.yellow{stroke:#e5ad18;stroke-width:6;fill:none}.green{stroke:#16894b;stroke-width:6;fill:none}.blue{stroke:#2463d8;stroke-width:5;fill:none}
+.warn{fill:#fff4db;stroke:#bd7a00;stroke-width:2;rx:12}.dot{fill:#fff;stroke:#26364a;stroke-width:2}
 </style></defs>
-<rect class="bg" width="1600" height="1000"/>
-<text x="60" y="58" class="title">BRover-E5 — схема соединений навесного оборудования (проектный каркас)</text>
-<text x="60" y="88" class="small">TBD = выбрать по фактической CAD-конструкции и паспортам компонентов. Не использовать для монтажа без верификации.</text>
-<rect x="60" y="150" width="300" height="180" class="panel"/>
-<text x="85" y="190" class="h">Коммутационная плата</text><text x="85" y="225" class="t">Питание ровера 14–16.8 В</text><text x="85" y="255" class="t">XT30-1 / XT30-2</text><text x="85" y="285" class="t">Общий лимит: 7.5 А</text>
-<rect x="475" y="130" width="310" height="150" class="panel"/>
-<text x="500" y="170" class="h">DC-DC силовой</text><text x="500" y="205" class="t">Вход: 14–16.8 В</text><text x="500" y="235" class="t">Выход: TBD В / TBD А</text><text x="500" y="260" class="small">Модель: TBD (datasheet)</text>
-<rect x="475" y="355" width="310" height="150" class="panel"/>
-<text x="500" y="395" class="h">DC-DC логический</text><text x="500" y="430" class="t">Вход: 14–16.8 В</text><text x="500" y="460" class="t">Выход: TBD В / TBD А</text><text x="500" y="485" class="small">Модель: TBD (datasheet)</text>
-<rect x="900" y="130" width="280" height="150" class="panel"/>
-<text x="925" y="170" class="h">Драйвер(ы) TBD</text><text x="925" y="210" class="t">Питание от DC-DC силового</text><text x="925" y="240" class="t">Модель зависит от привода</text>
-<rect x="1260" y="130" width="280" height="150" class="panel"/>
-<text x="1285" y="170" class="h">Приводы механизма</text><text x="1285" y="210" class="t">Захват / подъём</text><text x="1285" y="240" class="t">Модель и число: TBD</text>
-<rect x="900" y="380" width="280" height="170" class="panel"/>
-<text x="925" y="420" class="h">VBCore G4</text><text x="925" y="455" class="t">На плате solderpad</text><text x="925" y="485" class="t">PWM / GPIO: TBD</text><text x="925" y="515" class="small">Не подключать мотор к GPIO</text>
-<rect x="1260" y="380" width="280" height="170" class="panel"/>
-<text x="1285" y="420" class="h">Датчики / концевики</text><text x="1285" y="455" class="t">Входы GPIO: TBD</text><text x="1285" y="485" class="t">Питание по паспорту</text>
-<path d="M360 205 H475" class="red"/><path d="M360 205 H420 V430 H475" class="red"/>
-<path d="M360 250 H405 V305 H900 V460" class="black"/><path d="M405 305 V520 H900" class="black"/>
-<path d="M785 205 H900" class="red"/><path d="M1180 205 H1260" class="red"/>
-<path d="M785 430 H900" class="red"/><path d="M1180 460 H1260" class="blue"/>
-<path d="M1040 280 V380" class="blue"/>
-<rect x="60" y="650" width="300" height="170" class="panel"/>
-<text x="85" y="690" class="h">CAN0 ровера</text><text x="85" y="730" class="t">Через коммутационную плату</text><text x="85" y="765" class="t">CANH / CANL</text>
-<rect x="900" y="650" width="280" height="170" class="panel"/>
-<text x="925" y="690" class="h">CAN VBCore G4</text><text x="925" y="730" class="t">Встроенный трансивер</text><text x="925" y="765" class="t">CANH / CANL</text>
-<path d="M360 730 H900" class="yellow"/><path d="M360 780 H900" class="green"/>
-<text x="470" y="710" class="small">CANH — жёлтый</text><text x="650" y="810" class="small">CANL — зелёный</text>
-<text x="60" y="900" class="small">Терминатор уже установлен на Raspberry Pi CAN-FD HAT. Не добавлять второй терминатор без проверки CAN0.</text>
-<text x="60" y="930" class="small">Легенда: красный — +V; чёрный — GND; жёлтый — CANH; зелёный — CANL; синий — сигнальные линии.</text>
+<rect class="bg" width="1800" height="1120"/>
+<text x="55" y="58" class="head" style="font-size:34px">BRover-E5 — схема соединений навесного оборудования</text>
+<text x="55" y="91" class="sm">Проектный каркас по исходному заданию НТО 2026 · узлы приводов и DC-DC требуют подтверждения по CAD-спецификации</text>
+
+<rect x="55" y="150" width="330" height="245" class="panel"/>
+<text x="82" y="193" class="head">Точка подключения ровера</text>
+<text x="82" y="235" class="t">XT30 питание: 14–16,8 В</text>
+<text x="82" y="275" class="t">CAN0: CANH / CANL</text>
+<text x="82" y="325" class="sm">Raspberry Pi 5 и CAN-FD HAT</text>
+<text x="82" y="353" class="sm">на схеме не раскрываются</text>
+
+<rect x="475" y="135" width="390" height="300" class="panel"/>
+<text x="505" y="180" class="head">Коммутационная плата</text>
+<text x="505" y="225" class="t">XT30 IN: 6–60 В</text>
+<text x="505" y="265" class="t">2 × XT30 OUT — параллельные</text>
+<text x="505" y="305" class="t">CAN line #1 / CAN line #2</text>
+<text x="505" y="360" class="sm">Суммарный лимит XT30 по заданию: 7,5 А</text>
+<text x="505" y="390" class="sm">CAN-разъёмы платы соединяют линии шины</text>
+
+<rect x="1015" y="130" width="325" height="210" class="panel"/>
+<text x="1045" y="175" class="head">DC-DC силовой</text>
+<text x="1045" y="220" class="t">Вход: 14–16,8 В</text>
+<text x="1045" y="260" class="t">Выход: TBD В / TBD А</text>
+<text x="1045" y="300" class="sm">Точная модель и паспорт TBD</text>
+
+<rect x="1455" y="130" width="290" height="210" class="panel"/>
+<text x="1485" y="175" class="head">Драйверы и приводы</text>
+<text x="1485" y="220" class="t">Драйвер: TBD</text>
+<text x="1485" y="260" class="t">Захват / подъём: TBD</text>
+<text x="1485" y="300" class="sm">Модель и число — по CAD</text>
+
+<rect x="1015" y="485" width="325" height="260" class="panel"/>
+<text x="1045" y="530" class="head">VBCore solderpad</text>
+<text x="1045" y="575" class="t">VIN / GND — питание модуля</text>
+<text x="1045" y="615" class="t">CANH — контакт 39</text>
+<text x="1045" y="655" class="t">CANL — контакт 38</text>
+<text x="1045" y="705" class="sm">Монтажные площадки 2,54 мм</text>
+
+<rect x="1455" y="485" width="290" height="260" class="panel"/>
+<text x="1485" y="530" class="head">VBCore G4</text>
+<text x="1485" y="575" class="t">VIN: 6–50 В</text>
+<text x="1485" y="615" class="t">CAN-трансивер встроен</text>
+<text x="1485" y="655" class="t">PWM / GPIO: TBD</text>
+<text x="1485" y="705" class="sm">Моторы напрямую к GPIO запрещены</text>
+
+<rect x="1455" y="835" width="290" height="170" class="panel"/>
+<text x="1485" y="880" class="head">Датчики / концевики</text>
+<text x="1485" y="925" class="t">Входы GPIO: TBD</text>
+<text x="1485" y="965" class="sm">Количество и тип — по CAD</text>
+
+<rect x="55" y="555" width="810" height="450" class="warn"/>
+<text x="88" y="605" class="head">Критические условия задания</text>
+<text x="88" y="655" class="t">• Два XT30 — параллельные выходы общей линии.</text>
+<text x="88" y="700" class="t">• Суммарный ток от ровера не более 7,5 А.</text>
+<text x="88" y="745" class="t">• Вход VBCore G4 VIN по pinout: 6–50 В;</text>
+<text x="108" y="777" class="t">14–16,8 В от ровера попадает в этот диапазон.</text>
+<text x="88" y="825" class="t">• CANH/CANL идут через коммутационную плату.</text>
+<text x="88" y="870" class="t">• Терминатор уже установлен на Raspberry Pi 5 / CAN-FD HAT.</text>
+<text x="88" y="915" class="t">• Второй терминатор добавлять только после проверки топологии.</text>
+<text x="88" y="965" class="sm">Камеры в электрическую схему и расчёт питания не включаются.</text>
+
+<!-- Power path: right-angle segments -->
+<path d="M385 220 H475" class="red"/><text x="395" y="205" class="sm">+VIN</text>
+<path d="M385 270 H440 V470 H950 V605 H1015" class="black"/><text x="395" y="295" class="sm">GND</text>
+<path d="M865 220 H1015" class="red"/>
+<path d="M865 270 H955 V380 H1410 V270 H1455" class="red"/>
+<path d="M1340 220 H1455" class="red"/>
+<path d="M865 320 H940 V440 H975 V575 H1015" class="red"/>
+<path d="M865 350 H920 V460 H990 V700 H1015" class="black"/>
+<path d="M1340 270 H1400 V575 H1455" class="blue"/>
+<path d="M1600 745 V835" class="blue"/>
+
+<!-- CAN path -->
+<path d="M385 325 H430 V410 H925 V615 H1015" class="yellow"/>
+<path d="M385 355 H450 V435 H950 V655 H1015" class="green"/>
+<text x="465" y="397" class="sm">CANH — жёлтый</text>
+<text x="475" y="462" class="sm">CANL — зелёный</text>
+
+<!-- signal lines -->
+<path d="M1340 640 H1390 V655 H1455" class="blue"/>
+<path d="M1600 745 V835" class="blue"/>
+
+<text x="55" y="1060" class="sm">Легенда: красный — питание; чёрный — GND; жёлтый — CANH; зелёный — CANL; синий — сигнальные линии.</text>
+<text x="55" y="1090" class="tiny">Не является финальной монтажной схемой: до изготовления заполнить TBD, сверить распиновку, драйверы, разъёмы и расчёт токов.</text>
 </svg>
