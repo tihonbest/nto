@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Пульт навесного оборудования BRover-E5</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101827;color:#e8eef8;font:16px system-ui}main{max-width:1100px;margin:32px auto;padding:24px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.tag{padding:7px 12px;border-radius:20px;background:#24344b;color:#9bd3ff}.grid{display:grid;grid-template-columns:2fr 1fr;gap:18px;margin-top:22px}.panel{background:#1b293c;border:1px solid #34465f;border-radius:16px;padding:20px}.video{height:360px;background:linear-gradient(135deg,#26374d,#111a27);display:grid;place-items:center;color:#aab8ca;border-radius:12px;border:1px dashed #60748e}.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}.controls button{padding:15px;border:0;border-radius:10px;background:#315b88;color:white;font-weight:650;cursor:pointer}.controls button.stop{background:#a93636;grid-column:span 2}.status{display:flex;justify-content:space-between;border-bottom:1px solid #34465f;padding:12px 0}.muted{color:#9eafc5;font-size:13px}@media(max-width:750px){.grid{grid-template-columns:1fr}.video{height:230px}}
+</style></head><body><main>
+<div class="top"><div><h1>BRover-E5 · операторский пульт</h1><div class="muted">Макет интерфейса — демонстрация состава элементов, не подключён к роверу</div></div><span class="tag">СВЯЗЬ: ДЕМО</span></div>
+<div class="grid"><section class="panel"><h2>Камера навесного оборудования</h2><div class="video">Окно видеопотока · заглушка</div><p class="muted">Камеры HVB-1315 размещаются по результатам проверки поля зрения CAD-сборки.</p></section>
+<aside class="panel"><h2>Управление механизмом</h2><div class="controls">
+<button onclick="send('Открыть захват')">Открыть захват</button><button onclick="send('Закрыть захват')">Закрыть захват</button>
+<button onclick="send('Поднять')">Поднять</button><button onclick="send('Опустить')">Опустить</button>
+<button class="stop" onclick="send('Аварийный стоп')">СТОП</button></div>
+<h3>Состояние</h3><div class="status"><span>Команда</span><b id="cmd">Нет</b></div><div class="status"><span>Механизм</span><b id="state">Ожидание</b></div><div class="status"><span>Концевики</span><b>Нет данных</b></div><p class="muted">В реальной версии статусы приходят от VBCore G4 через Raspberry Pi 5/CAN0.</p></aside></div>
+</main><script>function send(s){document.getElementById('cmd').textContent=s;document.getElementById('state').textContent=s==='Аварийный стоп'?'Остановлен':'Команда сформирована (демо)';}</script></body></html>
