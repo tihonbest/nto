@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<defs><style>
+.bg{fill:#f5f7fb}.panel{fill:#fff;stroke:#26364a;stroke-width:2}.title{font:700 28px Arial;fill:#152238}.h{font:700 21px Arial;fill:#152238}.t{font:17px Arial;fill:#25364b}.small{font:14px Arial;fill:#43546a}.red{stroke:#d92d20;stroke-width:5;fill:none}.black{stroke:#202a35;stroke-width:5;fill:none}.yellow{stroke:#e5ad18;stroke-width:5;fill:none}.green{stroke:#159447;stroke-width:5;fill:none}.blue{stroke:#2674d9;stroke-width:4;fill:none}
+</style></defs>
+<rect class="bg" width="1600" height="1000"/>
+<text x="60" y="58" class="title">BRover-E5 — схема соединений навесного оборудования (проектный каркас)</text>
+<text x="60" y="88" class="small">TBD = выбрать по фактической CAD-конструкции и паспортам компонентов. Не использовать для монтажа без верификации.</text>
+<rect x="60" y="150" width="300" height="180" class="panel"/>
+<text x="85" y="190" class="h">Коммутационная плата</text><text x="85" y="225" class="t">Питание ровера 14–16.8 В</text><text x="85" y="255" class="t">XT30-1 / XT30-2</text><text x="85" y="285" class="t">Общий лимит: 7.5 А</text>
+<rect x="475" y="130" width="310" height="150" class="panel"/>
+<text x="500" y="170" class="h">DC-DC силовой</text><text x="500" y="205" class="t">Вход: 14–16.8 В</text><text x="500" y="235" class="t">Выход: TBD В / TBD А</text><text x="500" y="260" class="small">Модель: TBD (datasheet)</text>
+<rect x="475" y="355" width="310" height="150" class="panel"/>
+<text x="500" y="395" class="h">DC-DC логический</text><text x="500" y="430" class="t">Вход: 14–16.8 В</text><text x="500" y="460" class="t">Выход: TBD В / TBD А</text><text x="500" y="485" class="small">Модель: TBD (datasheet)</text>
+<rect x="900" y="130" width="280" height="150" class="panel"/>
+<text x="925" y="170" class="h">Драйвер(ы) TBD</text><text x="925" y="210" class="t">Питание от DC-DC силового</text><text x="925" y="240" class="t">Модель зависит от привода</text>
+<rect x="1260" y="130" width="280" height="150" class="panel"/>
+<text x="1285" y="170" class="h">Приводы механизма</text><text x="1285" y="210" class="t">Захват / подъём</text><text x="1285" y="240" class="t">Модель и число: TBD</text>
+<rect x="900" y="380" width="280" height="170" class="panel"/>
+<text x="925" y="420" class="h">VBCore G4</text><text x="925" y="455" class="t">На плате solderpad</text><text x="925" y="485" class="t">PWM / GPIO: TBD</text><text x="925" y="515" class="small">Не подключать мотор к GPIO</text>
+<rect x="1260" y="380" width="280" height="170" class="panel"/>
+<text x="1285" y="420" class="h">Датчики / концевики</text><text x="1285" y="455" class="t">Входы GPIO: TBD</text><text x="1285" y="485" class="t">Питание по паспорту</text>
+<path d="M360 205 H475" class="red"/><path d="M360 205 H420 V430 H475" class="red"/>
+<path d="M360 250 H405 V305 H900 V460" class="black"/><path d="M405 305 V520 H900" class="black"/>
+<path d="M785 205 H900" class="red"/><path d="M1180 205 H1260" class="red"/>
+<path d="M785 430 H900" class="red"/><path d="M1180 460 H1260" class="blue"/>
+<path d="M1040 280 V380" class="blue"/>
+<rect x="60" y="650" width="300" height="170" class="panel"/>
+<text x="85" y="690" class="h">CAN0 ровера</text><text x="85" y="730" class="t">Через коммутационную плату</text><text x="85" y="765" class="t">CANH / CANL</text>
+<rect x="900" y="650" width="280" height="170" class="panel"/>
+<text x="925" y="690" class="h">CAN VBCore G4</text><text x="925" y="730" class="t">Встроенный трансивер</text><text x="925" y="765" class="t">CANH / CANL</text>
+<path d="M360 730 H900" class="yellow"/><path d="M360 780 H900" class="green"/>
+<text x="470" y="710" class="small">CANH — жёлтый</text><text x="650" y="810" class="small">CANL — зелёный</text>
+<text x="60" y="900" class="small">Терминатор уже установлен на Raspberry Pi CAN-FD HAT. Не добавлять второй терминатор без проверки CAN0.</text>
+<text x="60" y="930" class="small">Легенда: красный — +V; чёрный — GND; жёлтый — CANH; зелёный — CANL; синий — сигнальные линии.</text>
+</svg>
