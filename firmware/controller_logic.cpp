@@ -1,46 +1,70 @@
-// Каркас логики VBCore G4 для проекта НТО.
-// Не является готовой прошивкой: распиновка и CAN API должны быть сверены
-// с используемой версией платы/SDK и финальной схемой.
-// Силовые двигатели подключаются только через драйверы.
+// Необязательный пример логики VBCore G4 для проекта НТО.
+// По заданию прошивка и программный код не требуются.
+// Это каркас: реальные HAL/PWM/CAN-вызовы зависят от SDK и финальной платы.
+// В CAD-сборке захвата показаны два SG90; сигналы назначены на PA8 и PA9.
 
 #include <cstdint>
 
-enum class Command : uint8_t { Stop, GripOpen, GripClose, LiftUp, LiftDown, Hold };
-enum class State : uint8_t { Idle, Opening, Closing, Lifting, Lowering, Fault };
-
-struct Inputs {
-    bool open_limit = false;
-    bool closed_limit = false;
-    bool lift_top = false;
-    bool lift_bottom = false;
-    bool emergency_stop = false;
+enum class Command : uint8_t {
+    Stop, Open, Close, LiftUp, LiftDown
 };
 
-struct Outputs { bool grip_open=false, grip_close=false, lift_up=false, lift_down=false; };
+enum class State : uint8_t {
+    Idle, Moving, Stopped, Fault
+};
+
+struct ServoTargets {
+    uint16_t servo1_us; // PWM pulse width, microseconds
+    uint16_t servo2_us;
+};
+
 static State state = State::Idle;
-static Outputs outputs{};
+static ServoTargets target{1500, 1500};
 
-void allStop() { outputs = {}; state = State::Idle; }
+void stopMotion() {
+    // Keep current position; stop changing PWM targets.
+    state = State::Stopped;
+}
 
-// TODO: заменить на чтение фактических GPIO выбранной распиновки.
-// TODO: принять Command из CAN0; формат сообщения в задании не задаётся.
-// TODO: отправлять state/ошибки обратно по согласованному протоколу.
-void processCommand(Command cmd, const Inputs& in) {
-    if (in.emergency_stop) { allStop(); state = State::Fault; return; }
+// Replace with actual timer/PWM calls for PA8 (contact 42) and PA9 (contact 43).
+void setServoTargets(uint16_t s1_us, uint16_t s2_us) {
+    target = {s1_us, s2_us};
+    // TODO: write target.servo1_us to PA8 PWM and target.servo2_us to PA9 PWM.
+}
+
+void processCommand(Command cmd, bool emergencyStop) {
+    if (emergencyStop || cmd == Command::Stop) {
+        stopMotion();
+        return;
+    }
+
+    // Illustrative setpoints only. Calibrate safe endpoints on the actual mechanism.
     switch (cmd) {
-      case Command::Stop: case Command::Hold: allStop(); break;
-      case Command::GripOpen:
-        if (!in.open_limit) { outputs={true,false,false,false}; state=State::Opening; } else allStop(); break;
-      case Command::GripClose:
-        if (!in.closed_limit) { outputs={false,true,false,false}; state=State::Closing; } else allStop(); break;
-      case Command::LiftUp:
-        if (!in.lift_top) { outputs={false,false,true,false}; state=State::Lifting; } else allStop(); break;
-      case Command::LiftDown:
-        if (!in.lift_bottom) { outputs={false,false,false,true}; state=State::Lowering; } else allStop(); break;
+        case Command::Open:
+            setServoTargets(1100, 1900);
+            state = State::Moving;
+            break;
+        case Command::Close:
+            setServoTargets(1900, 1100);
+            state = State::Moving;
+            break;
+        case Command::LiftUp:
+            setServoTargets(1500, 1900);
+            state = State::Moving;
+            break;
+        case Command::LiftDown:
+            setServoTargets(1500, 1100);
+            state = State::Moving;
+            break;
+        case Command::Stop:
+            stopMotion();
+            break;
     }
 }
+
 int main() {
-    // Инициализация GPIO/CAN и цикл опроса реализуются после выбора SDK.
-    // Цикл: датчики -> CAN-команда -> блокировки -> драйверы -> статус.
+    // TODO: initialize CAN0 and PWM channels.
+    // Main loop: receive command -> check safety -> update PA8/PA9 -> report state.
+    // Do not assume limit-switch feedback unless the switches are installed.
     return 0;
 }
